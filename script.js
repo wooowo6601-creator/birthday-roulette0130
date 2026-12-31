@@ -4,13 +4,13 @@ const ROULETTE_CONFIG = {
   items: ["高級温泉旅行", "高級焼肉", "Chloéの財布", "あんスタに<br>10万円課金", "ボイトレ", "ギャンブル", "ハーゲンダッツ<br>10万円分"],
   // itemImgs: itemsと同じ順番の画像URL。文字と画像の間を空けるため、画像は文字の外側へ配置
   itemImgs: [
-    { src: "/img/onsen.svg", },
-    { src: "/img/niku.svg", width: 40, height: 40 },
-    { src: "/img/saifu.svg", },
-    { src: "/img/game.svg", },
-    { src: "/img/mike.svg", width: 25, height: 25},
-    { src: "/img/gamble.svg", width: 25, height: 25},
-    { src: "/img/ice.svg", }
+    { src: "img/onsen.svg", },
+    { src: "img/niku.svg", width: 40, height: 40 },
+    { src: "img/saifu.svg", },
+    { src: "img/game.svg", },
+    { src: "img/mike.svg", width: 25, height: 25},
+    { src: "img/gamble.svg", width: 25, height: 25},
+    { src: "img/ice.svg", }
   ],
   // itemImgSize: 全画像共通のサイズ（幅, 高さ）。個別指定は itemImgs の要素を { src, width, height } にする
   itemImgSize: { width: 30, height: 30 },

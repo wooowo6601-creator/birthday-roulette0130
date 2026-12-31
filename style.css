@@ -1,0 +1,305 @@
+body {
+  /* ページ全体の背景と中央配置 */
+  margin: 0;
+  background-color: #edeef4;
+  color: #eee;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+#app,
+#rouletteArea {
+  /* アプリ全体の最大幅 */
+  width: min(600px, 600px);
+  max-width: 900px;
+}
+
+#rouletteArea {
+  /* レイアウトと中央・外側装飾の個別設定 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  --wheel-center-width: 120px;
+  --wheel-center-font-size: clamp(13px, 3vw, 22px);
+  --side-decoration-width: 18%;
+  --side-decoration-left: -12%;
+  --side-decoration-right: -12%;
+}
+
+#rouletteStage,
+:root {
+  /* 【ルーレットデザイン】色と形状はこのブロックで変更可能 */
+  /* キャンバスの背景 */
+  --wheel-canvas-background: #edeef4;
+  /* 外枠・リング・盤面 */
+  --wheel-outer-color: #2e7895;
+  --wheel-ring-color: #1d5c78;
+  --wheel-face-ring-color: #173f5b;
+  /* 1番目から8番目の扇の色 */
+  --wheel-slice-1: #ff4f36;
+  --wheel-slice-2: #ffbd1a;
+  --wheel-slice-3: #55b64a;
+  --wheel-slice-4: #20bfae;
+  --wheel-slice-5: #258fd0;
+  --wheel-slice-6: #3560d5;
+  --wheel-slice-7: #744fd1;
+  --wheel-slice-8: #ef4d86;
+  /* 扇の境界線 */
+  --wheel-separator-color: rgba(255, 255, 255, 0.35);
+  /* 外周ドットと中央ハブ */
+  --wheel-dot-color: #eef6dc;
+  --wheel-hub-color: #df3f36;
+  --wheel-hub-center-color: #1f5872;
+  /* ポインターの色 */
+  --wheel-pointer-color: #ffb81a;
+  --wheel-pointer-tip-color: #ef4d36;
+  --wheel-star-color: #ffffff;
+  /* 台座の色 */
+  --wheel-stand-shadow-color: #9dcbd1;
+  --wheel-stand-color: #163f5b;
+  --wheel-stand-base-color: #173852;
+  /* items文字の太さ */
+  --wheel-label-font: bold;
+  /* ドット数、扇内の半径比、ドットサイズ */
+  --wheel-dot-count: 12;
+  --wheel-inner-radius: 0.90;
+  --wheel-dot-radius: 0.025;
+  /* items画像の表示サイズ（px）と文字からの外側距離（0.0〜1.0） */
+  --wheel-item-image-width: 30px;
+  --wheel-item-image-height: 30px;
+  --wheel-item-image-color: #ffffff;
+  --wheel-item-image-radius: 0.82;
+  /* 外周リングの幅と位置（1に近いほど外側） */
+  --wheel-ring-radius: 0.96;
+  --wheel-face-ring-radius: 0.93;
+  --wheel-dot-position: 0.95;
+  /* 盤の上下位置とサイズ比率（50%でキャンバス縦中央） */
+  --wheel-center-y: 55%;
+  --wheel-radius: 38%;
+}
+
+#rouletteStage {
+  /* キャンバスと中央表示・外側画像の重ね基準 */
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+#wheelCenter {
+  /* 中央の文字・画像エリア */
+  position: absolute;
+  left: 50%;
+  top: var(--wheel-center-y);
+  width: var(--wheel-center-width);
+  height: 120px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #173f5b;
+  color: #fff;
+  font-family: sans-serif;
+  text-align: left;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#wheelCenterText {
+  /* 中央テキスト */
+  min-width: 0;
+  font-size: var(--wheel-center-font-size);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+}
+
+#wheelCenterImage {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+#wheelCenterImage[hidden],
+.sideDecoration img[hidden] {
+  display: none;
+}
+
+.sideDecoration {
+  /* 左右の外側画像エリア */
+  position: absolute;
+  top: 50%;
+  width: var(--side-decoration-width);
+  max-width: 110px;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sideDecoration img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.sideDecorationLeft {
+  left: var(--side-decoration-left);
+}
+
+.sideDecorationRight {
+  right: var(--side-decoration-right);
+}
+
+canvas {
+  /* キャンバス本体 */
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--wheel-canvas-background, #edeef4);
+}
+
+#rouletteButtons {
+  display: flex;
+  gap: 12px;
+}
+
+#startButton:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: default;
+  opacity: 0.65;
+}
+
+#resultDisplay {
+  /* 抽選結果の表示 */
+  min-height: 24px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: #173f5b;
+}
+
+/* button */
+*,
+*:before,
+*:after {
+  -webkit-box-sizing: inherit;
+  box-sizing: inherit;
+}
+
+.btn,
+a.btn,
+button.btn {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.5;
+  position: relative;
+  display: inline-block;
+  padding: 1rem 4rem;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+  text-align: center;
+  vertical-align: middle;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  color: #212529;
+  border-radius: 0.5rem;
+}
+
+a.btn-emergency {
+  position: relative;
+
+  display: block;
+
+  width: 200px;
+  height: 130px;
+  margin: 0 auto;
+}
+
+a.btn-emergency:hover .btn-emergency-top {
+  top: 10px;
+
+  height: 50px;
+}
+
+a.btn-emergency:active .btn-emergency-top {
+  top: 20px;
+
+  height: 40px;
+}
+
+.btn-emergency-top {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 160px;
+  height: 60px;
+  margin-top: 30px;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+  border-radius: 0 0 50% 50%;
+  cursor: pointer;
+  background: #d62d2d;
+}
+
+.btn-emergency-top:before {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 160px;
+  height: 60px;
+  content: "";
+  border-radius: 80px / 30px;
+  background: #ed4c4c;
+}
+
+.btn-emergency-top span {
+  font-size: 30px;
+  font-weight: bold;
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: 100%;
+  transform: scaleY(0.75);
+  text-align: center;
+  color: #f6a3a3;
+}
+
+.btn-emergency-top:has(span.btn-stop) {
+  background: #777;
+}
+.btn-emergency-top:has(span.btn-stop):before {
+  background: #aaa;
+}
+.btn-emergency-top span.btn-stop {
+  color: #ccc;
+}
+
+.btn-emergency-bottom {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 200px;
+  height: 80px;
+  border-radius: 100px / 40px;
+  background: #d8e4ea;
+  -webkit-box-shadow: 0 8px 0 #c4cacc;
+  box-shadow: 0 8px 0 #c4cacc;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>誕プレルーレット</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="rouletteArea">
+      <div id="rouletteStage">
+        <!-- ルーレット本体を描画するキャンバス -->
+        <canvas id="wheelCanvas"></canvas>
+
+        <!-- 【中央表示】文字または画像を変更できるエリア -->
+        <div id="wheelCenter">
+          <!-- 【中央画像】画像を使う場合は hidden を削除し、src を設定 -->
+          <img id="wheelCenterImage" alt="" hidden>
+          <!-- 【中央テキスト】表示する文字を変更 -->
+          <div id="wheelCenterText">誕プレ<br>ルーレット</div>
+        </div>
+
+        <!-- 【左右画像】left/right の img に画像パスを設定 -->
+        <div class="sideDecoration sideDecorationLeft">
+          <img id="leftDecorationImage" alt="" hidden>
+        </div>
+        <div class="sideDecoration sideDecorationRight">
+          <img id="rightDecorationImage" alt="" hidden>
+        </div>
+      </div>
+      <div id="rouletteButtons">
+        <a class="btn-emergency">
+          <span class="btn-emergency-bottom"></span>
+          <span class="btn-emergency-top"><span id="startButton">スタート</span></span>
+        </a>
+      </div>
+      <div id="resultDisplay" aria-live="polite"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
